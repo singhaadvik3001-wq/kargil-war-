@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kargil War Memorial — Honouring the Heroes of Operation Vijay</title>
+  <meta name="description" content="A colorful, welcoming, respectful single‑page website about the Kargil War (1999) and the Kargil War Memorial at Dras. Built in one HTML file." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Source+Serif+4:opsz@8..60&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --saffron:#ff8a00;
+      --white:#ffffff;
+      --green:#15803d;
+      --deep:#0b1026;
+      --sky:#5cc8ff;
+      --rose:#ff5e7e;
+      --gold:#f5c542;
+      --muted:#e5e7eb;
+      --text:#0f172a;
+      --card:#ffffff;
+      --shadow:0 10px 30px rgba(0,0,0,.15);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:var(--text); background:#fafafa;
+      font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      line-height:1.6;
+    }
+    /* ---------- NAV ---------- */
+    .nav{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(8px);
+      background:linear-gradient(90deg, rgba(255,138,0,.96), rgba(21,128,61,.96));
+      box-shadow:var(--shadow); color:white;
+    }
+    .nav-inner{max-width:1100px; margin:auto; display:flex; align-items:center; gap:20px; padding:12px 20px}
+    .brand{font-weight:800; letter-spacing:.5px}
+    .nav a{color:white; text-decoration:none; font-weight:600; padding:8px 12px; border-radius:999px}
+    .nav a:hover{background:rgba(255,255,255,.15)}
+
+    /* ---------- HERO ---------- */
+    .hero{
+      position:relative; overflow:hidden; color:white;
+      background:radial-gradient(1200px 600px at 20% 10%, #ffb36b 0%, transparent 60%),
+                 radial-gradient(1200px 600px at 80% 30%, #7dd3fc 0%, transparent 60%),
+                 linear-gradient(160deg, #0b1026 10%, #243c5a 60%, #0b1026 100%);
+    }
+    .hero::after{ /* subtle tricolor ribbon */
+      content:""; position:absolute; inset:auto 0 0 0; height:10px;
+      background:linear-gradient(90deg, var(--saffron), var(--white), var(--green));
+    }
+    .hero-wrap{max-width:1100px; margin:auto; padding:80px 20px 120px; display:grid; grid-template-columns:1.2fr .8fr; gap:30px}
+    .title{font-weight:800; font-size:clamp(40px,5vw,64px); line-height:1.05; margin:0}
+    .subtitle{font-family:"Source Serif 4", serif; font-size:clamp(18px,2.2vw,22px); opacity:.95;}
+    .badge{display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); font-weight:700; letter-spacing:.3px}
+    .cta{display:flex; gap:12px; margin-top:22px}
+    .btn{border:0; padding:12px 18px; border-radius:14px; font-weight:700; cursor:pointer; box-shadow:var(--shadow)}
+    .btn-primary{background:linear-gradient(135deg, #ff8a00, #ffd54a); color:#231a00}
+    .btn-ghost{background:rgba(255,255,255,.1); color:white; border:1px solid rgba(255,255,255,.35)}
+
+    .hero-card{
+      align-self:center; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25);
+      border-radius:20px; padding:18px; box-shadow:0 20px 60px rgba(0,0,0,.25)
+    }
+    .hero-card h3{margin:8px 0 6px}
+    .hero-list{margin:0; padding-left:18px}
+
+    /* floating shapes */
+    .orb{position:absolute; width:220px; height:220px; border-radius:50%; filter:blur(35px); opacity:.5}
+    .orb.o1{top:10%; left:-5%; background:#ff8a00}
+    .orb.o2{bottom:15%; right:5%; background:#5cc8ff}
+
+    /* ---------- SECTIONS ---------- */
+    section{padding:70px 20px}
+    .container{max-width:1100px; margin:auto}
+    h2.section-title{font-size:clamp(28px,3.4vw,40px); margin:0 0 14px}
+    .lead{font-size:18px; color:#334155; margin:0 0 24px}
+
+    .grid{display:grid; gap:20px}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    @media (max-width: 900px){
+      .hero-wrap{grid-template-columns:1fr}
+      .grid-2,.grid-3{grid-template-columns:1fr}
+    }
+
+    .card{background:var(--card); border-radius:18px; padding:20px; box-shadow:var(--shadow)}
+    .tag{display:inline-block; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.8px; color:#0b1026;
+         background:linear-gradient(90deg, #ffd9a8, #b4f0bc); padding:6px 10px; border-radius:999px}
+
+    .timeline{position:relative; padding-left:24px}
+    .timeline::before{content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background:linear-gradient(#ff8a00,#15803d)}
+    .tl-item{position:relative; margin:0 0 18px; padding-left:10px}
+    .tl-item::before{content:""; position:absolute; left:-6px; top:6px; width:14px; height:14px; border-radius:50%; background:var(--rose); box-shadow:0 0 0 4px #ffe3ea}
+    .quote{font-family:"Source Serif 4", serif; font-size:22px; margin:0}
+
+    /* ---------- GALLERY ---------- */
+    .gallery{display:grid; gap:14px; grid-template-columns:repeat(12,1fr)}
+    .gallery img{width:100%; height:220px; object-fit:cover; border-radius:16px; box-shadow:var(--shadow)}
+    .g-span-6{grid-column:span 6}
+    .g-span-4{grid-column:span 4}
+    .g-span-8{grid-column:span 8}
+    @media (max-width:900px){.g-span-6,.g-span-4,.g-span-8{grid-column:span 12}}
+
+    /* ---------- FOOTER ---------- */
+    footer{background:linear-gradient(180deg, #0b1026, #18253b); color:#dbeafe}
+    .footer-inner{max-width:1100px; margin:auto; padding:40px 20px; display:grid; gap:22px; grid-template-columns:1.2fr .8fr}
+    .credits{font-size:14px; opacity:.9}
+    .foot-link{color:#dbeafe}
+
+    /* ---------- UTIL ---------- */
+    .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+    .center{display:flex; align-items:center; gap:10px}
+    .muted{color:#475569}
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:#f1f5f9; font-weight:700}
+    .divider{height:10px; border-radius:999px; background:linear-gradient(90deg, var(--saffron), var(--white), var(--green))}
+    .backtop{position:fixed; right:16px; bottom:16px; padding:10px 12px; border-radius:12px; background:#111827; color:white; box-shadow:var(--shadow); display:none; border:0; cursor:pointer}
+
+    /* reduced motion */
+    @media (prefers-reduced-motion:no-preference){
+      .reveal{opacity:0; transform:translateY(10px); transition:all .6s ease}
+      .reveal.show{opacity:1; transform:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <div class="brand" aria-label="Site brand">Kargil War Memorial</div>
+      <div style="flex:1"></div>
+      <a href="#about">About</a>
+      <a href="#memorial">Memorial</a>
+      <a href="#heroes">Heroes</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#visit">Visit</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" role="banner">
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <div class="hero-wrap">
+      <div>
+        <span class="badge">Operation Vijay · 1999</span>
+        <h1 class="title">Honouring the Courage at <span style="background:linear-gradient(90deg,#ffcf74,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent">Kargil</span></h1>
+        <p class="subtitle">A colorful, welcoming tribute to the brave hearts who defended India's frontiers during the Kargil War. May their valour, sacrifice, and spirit guide us always.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#heroes">Meet the Heroes</a>
+          <a class="btn btn-ghost" href="#timeline">Explore the Timeline</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Key facts">
+        <h3>Quick Facts</h3>
+        <ul class="hero-list">
+          <li><strong>When:</strong> May–July 1999</li>
+          <li><strong>Where:</strong> Kargil sector, J&K (Ladakh)</li>
+          <li><strong>Operations:</strong> <em>Vijay</em> (Army), <em>Safed Sagar</em> (IAF)</li>
+          <li><strong>Commemoration:</strong> <em>Kargil Vijay Diwas</em> — 26 July</li>
+        </ul>
+        <p class="muted" style="margin:10px 0 0">This site is a respectful educational tribute. Replace placeholder images with your own.</p>
+      </aside>
+    </div>
+  </header>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal" aria-labelledby="about-title">
+    <div class="container">
+      <h2 id="about-title" class="section-title">About the Kargil War</h2>
+      <p class="lead">The Kargil War was a high‑altitude conflict fought in 1999 along the Line of Control in the Kargil–Dras–Batalik sector. Indian Armed Forces launched <strong>Operation Vijay</strong> to evict infiltrators from strategic peaks. The terrain, thin air, and harsh weather made every step an act of extraordinary courage.</p>
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="tag">High Altitude</span>
+          <h3>Challenging Terrain</h3>
+          <p>Troops fought above 16,000 ft, scaling near‑vertical cliffs under fire. Logistics and casualty evacuation were extremely difficult.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Joint Ops</span>
+          <h3>Army & Air Force</h3>
+          <p>The Indian Air Force supported ground offensives under <em>Operation Safed Sagar</em>, striking fortified positions and interdicting supply lines.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Legacy</span>
+          <h3>Enduring Spirit</h3>
+          <p>By late July 1999, key heights like Tololing, Tiger Hill, and Pt 4875 were recaptured. 26 July is commemorated as <strong>Kargil Vijay Diwas</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMORIAL -->
+  <section id="memorial" class="reveal" aria-labelledby="memorial-title" style="background:linear-gradient(180deg,#fff,#f8fbff)">
+    <div class="container">
+      <h2 id="memorial-title" class="section-title">Kargil War Memorial, Dras</h2>
+      <p class="lead">Located in Dras (Ladakh), the memorial stands beneath the gaze of <em>Tiger Hill</em> and <em>Tololing</em>. It features a sandstone cenotaph, an eternal flame, names of the fallen, captured equipment, and galleries narrating the operations.</p>
+      <div class="gallery" aria-label="Illustrative image placeholders">
+        <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1200&auto=format&fit=crop" alt="Snowy Himalayan range (placeholder)" class="g-span-8">
+        <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?q=80&w=1200&auto=format&fit=crop" alt="Eternal flame placeholder" class="g-span-4">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="Memorial stone texture placeholder" class="g-span-6">
+        <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=1200&auto=format&fit=crop" alt="Stars over mountains placeholder" class="g-span-6">
+      </div>
+    </div>
+  </section>
+
+  <!-- HEROES -->
+  <section id="heroes" class="reveal" aria-labelledby="heroes-title">
+    <div class="container">
+      <h2 id="heroes-title" class="section-title">Heroes & Honours</h2>
+      <p class="lead">A grateful nation remembers its brave hearts. Below are a few among many who were awarded the <strong>Param Vir Chakra (PVC)</strong> and other gallantry honours.</p>
+      <div class="grid grid-3">
+        <article class="card" aria-label="Profile: Capt Vikram Batra, PVC">
+          <div class="pill"><span>🇮🇳</span> Capt Vikram Batra, PVC</div>
+          <p><em>13 JAK Rif</em> — Led daring assaults in the capture of Pt 5140 and Pt 4875. Remembered for the motto, “Yeh Dil Maange More.”</p>
+        </article>
+        <article class="card" aria-label="Profile: Lt Manoj Kumar Pandey, PVC">
+          <div class="pill"><span>🇮🇳</span> Lt Manoj Kumar Pandey, PVC</div>
+          <p><em>11 Gorkha Rifles</em> — Displayed exemplary leadership during assaults on enemy positions in the Khalubar area.</p>
+        </article>
+        <article class="card" aria-label="Profile: Grenadier Yogendra Singh Yadav, PVC">
+          <div class="pill"><span>🇮🇳</span> Grenadier Yogendra Singh Yadav, PVC</div>
+          <p><em>18 Grenadiers</em> — Scaled sheer cliffs of Tiger Hill under intense fire, paving the way for the assault despite grievous injuries.</p>
+        </article>
+      </div>
+      <p class="muted" style="margin-top:10px">Tip: You can add more hero cards or create a complete roll of honour from official sources.</p>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline" class="reveal" aria-labelledby="timeline-title" style="background:linear-gradient(180deg,#fff,#fff6ec)">
+    <div class="container">
+      <h2 id="timeline-title" class="section-title">Conflict Timeline (1999)</h2>
+      <div class="timeline" aria-label="Key events">
+        <div class="tl-item"><strong>May</strong> — Infiltrations detected along ridgelines in Kargil–Dras–Batalik sector.</div>
+        <div class="tl-item"><strong>Late May–June</strong> — Reconnaissance, initial engagements; Operation <em>Vijay</em> mobilised.</div>
+        <div class="tl-item"><strong>June</strong> — IAF launches <em>Operation Safed Sagar</em> to support ground forces.</div>
+        <div class="tl-item"><strong>June–July</strong> — Key battles: Tololing, Tiger Hill, Pt 4875 and others recaptured.</div>
+        <div class="tl-item"><strong>26 July</strong> — <em>Kargil Vijay Diwas</em>: operations declared successful.</div>
+      </div>
+      <blockquote class="card" style="margin-top:20px">
+        <p class="quote">“Our flag does not fly because the wind moves it. It flies with the last breath of each soldier who died protecting it.”</p>
+        <p class="muted" style="margin:8px 0 0">— Tribute</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- VISIT INFO -->
+  <section id="visit" class="reveal" aria-labelledby="visit-title">
+    <div class="container">
+      <h2 id="visit-title" class="section-title">Plan Your Visit</h2>
+      <p class="lead">If you plan to visit the Kargil War Memorial in Dras, check local travel advisories and weather. Respect the sanctity of the site and follow instructions by authorities.</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Visitor Etiquette</h3>
+          <ul>
+            <li>Maintain silence and decorum at the memorial and galleries.</li>
+            <li>Photography may be restricted in certain zones—follow signage.</li>
+            <li>Avoid littering; use designated bins.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Helpful Tips</h3>
+          <ul>
+            <li>High‑altitude area: hydrate, dress warm, and pace yourself.</li>
+            <li>Days can be sunny, evenings cold—carry layers and sunscreen.</li>
+            <li>Respect all memorial plaques and exhibits.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <h3 style="margin:0">Kargil War Memorial</h3>
+        <p class="credits">A colorful, welcoming tribute website made with love and respect. This is an educational, non‑official page. Replace placeholder images with your own photographs of the memorial.
+        </p>
+      </div>
+      <div>
+        <p class="muted" style="margin:0 0 8px">Useful Links</p>
+        <p style="margin:0"><a class="foot-link" href="#heroes">Heroes</a> · <a class="foot-link" href="#timeline">Timeline</a> · <a class="foot-link" href="#visit">Visit</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="backtop" aria-label="Back to top">↑</button>
+
+  <script>
+    // Reveal on scroll
+    const observer = ('IntersectionObserver' in window) ? new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show');});
+    }, {threshold:.12}) : null;
+    document.querySelectorAll('.reveal').forEach(el=>observer && observer.observe(el));
+
+    // Back to top button
+    const back = document.querySelector('.backtop');
+    window.addEventListener('scroll',()=>{
+      back.style.display = window.scrollY>600? 'block':'none';
+    });
+    back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Smooth internal links (enhanced)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id=a.getAttribute('href');
+        if(id.length>1){
+          e.preventDefault();
+          document.querySelector(id)?.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
